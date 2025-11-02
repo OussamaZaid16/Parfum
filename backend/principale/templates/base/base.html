@@ -1,0 +1,128 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Parfysio{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body>
+
+    <!-- Affichage des messages -->
+  {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+      </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+<!-- Alert messages Django -->
+{% if messages %}
+  <div class="container position-fixed top-0 start-50 translate-middle-x mt-3" style="z-index: 1050; max-width: 600px;">
+    {% for message in messages %}
+      <div class="alert {{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<!-- Alert panier (AJAX) -->
+<div id="alert-panier" class="alert text-center d-none" 
+     style="position: fixed; top: 4rem; right: 1rem; z-index: 1100; min-width: 200px;"></div>
+
+<nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{% url 'bienvenue' %}">Parfysio</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor01"
+      aria-controls="navbarColor01" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarColor01">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'principale' %}active{% endif %}" 
+             href="{% url 'principale' %}">Accueil</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'selection_categorie' %}active{% endif %}" 
+             href="{% url 'selection_categorie' %}">Produit</a>
+        </li>
+       
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'propos' %}active{% endif %}" 
+             href="{% url 'propos' %}">À propos</a>
+        </li>
+
+        {% if is_admin %}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+             aria-haspopup="true" aria-expanded="false">Admin</a>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="{% url 'liste_utilisateurs' %}">Gestion utilisateurs</a>  
+         <a class="dropdown-item" href="{% url 'admin_produits' %}">Gestion produits</a>
+            <a class="dropdown-item" href="">Gestion commandes</a> 
+          </div>
+        </li>
+        {% endif %}
+      </ul>
+
+      <ul class="navbar-nav ms-auto align-items-center">
+        {% if utilisateur %}
+          <li class="nav-item me-2">
+            <a href="" class="btn btn-primary btn-sm">
+              <i class="fa-solid fa-cart-shopping"></i> Panier
+            </a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+               aria-expanded="false">
+              <i class="fas fa-user"></i> {{ utilisateur.nom_complet }}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="{% url 'profil' %}">Profil</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="{% url 'logout' %}">Déconnexion</a></li>
+            </ul>
+          </li>
+        {% else %}
+          <li class="nav-item">
+            <a href="{% url 'login' %}" class="nav-link">
+              <i class="fas fa-right-to-bracket"></i> Connexion
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{% url 'signup' %}" class="nav-link">
+              <i class="fas fa-user-plus"></i> Inscription
+            </a>
+          </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous">
+</script>
+
+{% block content %}
+<section class="min-vh-100 d-flex align-items-center justify-content-center bg-light">
+  <div class="text-center p-5 rounded shadow-lg bg-white">
+    <h1 class="display-3 fw-bold mb-3 text-dark">Bienvenue chez <span class="text-primary">Parfysio</span></h1>
+    <p class="fs-4 text-muted">L’univers du parfum chic, élégant et intemporel</p>
+    <a href="{% url 'selection_categorie' %}" class="btn btn-primary btn-lg mt-4 px-5">Découvrir nos parfums</a>
+  </div>
+</section>
+{% endblock %}
+<div id="alert-panier" class="alert d-none position-fixed top-0 end-0 m-3" style="z-index:1050;"></div>
+</html>

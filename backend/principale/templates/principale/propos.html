@@ -1,0 +1,69 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}À propos - Parfysio{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row align-items-center mb-5">
+    <div class="col-md-6">
+      <h1 class="mb-4">À propos de Parfysio</h1>
+      <p class="lead">Parfysio est bien plus qu’une boutique de parfums. C’est une passion pour l’élégance, l’authenticité et l’émotion que chaque fragrance évoque.</p>
+      <p>Notre mission est de vous offrir des parfums d’exception, qui révèlent votre personnalité unique.</p>
+    </div>
+     <div class="col-md-6">
+      <h1 class="mb-4">{{ contenu.titre }}</h1>
+      <p class="lead">{{ contenu.description }}</p>
+    </div>
+    <div class="col-md-6">
+      {% if contenu.image %}
+        <img src="{{ contenu.image.url }}" alt="Image À propos" class="img-fluid rounded shadow">
+      {% else %}
+        <p>Aucune image disponible</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <h3>Nos valeurs</h3>
+      <ul>
+        <li><strong>Qualité :</strong> Des parfums sélectionnés avec soin.</li>
+        <li><strong>Éthique :</strong> Aucun test sur les animaux.</li>
+        <li><strong>Authenticité :</strong> Chaque parfum raconte une histoire.</li>
+      </ul>
+    </div>
+    <div class="col-md-6">
+      <h3>Notre équipe</h3>
+      <p>Notre équipe est composée de passionnés de la parfumerie. Nous sommes là pour vous conseiller et vous guider dans votre choix.</p>
+    </div>
+  </div>
+
+  <hr>
+
+<div class="mb-4">
+  <h3>Où nous trouver</h3>
+  <div class="ratio ratio-16x9">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3380.120334617312!2d-7.367235684816867!3d33.68811594916662!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda79d7b5223b5d3%3A0x98f21b157c3ee9a3!2sRiad%20Assalam%2C%20Mohammedia%2C%20Maroc!5e0!3m2!1sfr!2sma!4v1700000000000"
+      width="600"
+      height="450"
+      style="border:0;"
+      allowfullscreen=""
+      loading="lazy">
+    </iframe>
+  </div>
+</div>
+
+
+  <hr>
+
+  <div>
+    <h3>Contact</h3>
+    <p>Une question ? Un partenariat ? <a href="mailto:zd.oussama16@gmail.com">zd.oussama16@gmail.com</a></p>
+  </div>
+</div>
+
+{% endblock %}

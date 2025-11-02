@@ -1,0 +1,28 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <h1 class="text-center mb-4">Choisissez une catégorie</h1>
+  <div class="row">
+    {% for categorie in categories %}
+      {% if categorie.id and categorie.image %}
+        <div class="col-md-4 mb-3">
+          <a href="{% url 'produits_par_genre' categorie.id %}" class="text-decoration-none">
+            <div class="position-relative text-white"
+                 style="background-image: url('{{ categorie.image.url }}');
+                        height: 250px; background-size: cover; background-position: center;">
+              <div class="bg-dark bg-opacity-50 h-100 d-flex align-items-center justify-content-center">
+                <h3 class="m-0">{{ categorie.nom|title }}</h3>
+              </div>
+            </div>
+          </a>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

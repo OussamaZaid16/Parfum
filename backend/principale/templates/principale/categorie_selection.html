@@ -1,0 +1,46 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Choisir une Catégorie{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <h1 class="text-center mb-4">Choisissez votre Catégorie</h1>
+  <div class="row justify-content-center g-4">
+
+    <!-- HOMME -->
+    <div class="col-md-3">
+      <div class="card shadow h-100">
+        <img src="{% static 'images/homme.jpg' %}" class="card-img-top" alt="Homme" style="height: 200px; object-fit: cover;">
+        <div class="card-body text-center">
+          <h5 class="card-title">Homme</h5>
+          <a href="{% url 'produits_par_categorie' 'H' %}" class="btn btn-primary">Voir les produits</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEMME -->
+    <div class="col-md-3">
+      <div class="card shadow h-100">
+        <img src="{% static 'images/femme.png' %}" class="card-img-top" alt="Femme" style="height: 200px; object-fit: cover;">
+        <div class="card-body text-center">
+          <h5 class="card-title">Femme</h5>
+          <a href="{% url 'produits_par_categorie' 'F' %}" class="btn btn-primary">Voir les produits</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- UNISEXE -->
+    <div class="col-md-3">
+      <div class="card shadow h-100">
+        <img src="{% static 'images/uni.webp' %}" class="card-img-top" alt="Unisexe" style="height: 200px; object-fit: cover;">
+        <div class="card-body text-center">
+          <h5 class="card-title">Unisexe</h5>
+          <a href="{% url 'produits_par_categorie' 'HF' %}" class="btn btn-primary">Voir les produits</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

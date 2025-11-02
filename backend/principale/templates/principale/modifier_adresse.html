@@ -1,0 +1,24 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Modifier Adresse{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-0 rounded-4 p-4">
+                <h4 class="text-primary mb-4"><i class="bi bi-geo-alt-fill me-2"></i> Modifier Adresse</h4>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="adresse" class="form-label">Nouvelle adresse</label>
+                        <textarea class="form-control" id="adresse" name="adresse" rows="3" required>{{ utilisateur.adresse }}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Enregistrer</button>
+                    <a href="{% url 'profil' %}" class="btn btn-outline-secondary w-100 mt-2">Annuler</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

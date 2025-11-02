@@ -1,0 +1,25 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<section class="min-vh-100 d-flex align-items-center justify-content-center bg-light">
+  <div class="text-center p-5 rounded shadow-lg bg-white">
+    <h1 class="display-3 fw-bold mb-3 text-dark">Bienvenue chez <span class="text-primary">Parfysio</span></h1>
+    <p class="fs-4 text-muted">L’univers du parfum chic, élégant et intemporel</p>
+    <a href="{% url 'selection_categorie' %}" class="btn btn-primary btn-lg mt-4 px-5">Découvrir nos parfums</a>
+  </div>
+</section>
+ <footer style="background-color: #386be0; color: #fff; padding: 4px 0; margin-top: 50px;">
+  <div class="container text-center">
+    <p>&copy; {{ now|date:"Y" }} Parfysio. Tous droits réservés.</p>
+    <p>
+      <a href="{% url 'mentions_legales' %}" style="color: #fff; text-decoration: none; margin: 0 10px;">Mentions légales</a> |
+      <a href="{% url 'politique_confidentialite' %}" style="color: #fff; text-decoration: none; margin: 0 10px;">Politique de confidentialité</a> |
+      <a href="{% url 'conditions_generales_vente' %}" style="color: #fff; text-decoration: none; margin: 0 10px;">Conditions générales de vente</a>
+    </p>
+    <p>Email : contact@parfysio.com | Téléphone : +212 6 61 ...</p>
+  </div>
+</footer>
+{% endblock %}

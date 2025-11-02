@@ -1,0 +1,52 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Mes Favoris{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <h1 class="mb-4 text-center">Mes Produits Favoris</h1>
+
+  {% if produits %}
+    <div class="row">
+      {% for produit in produits %}
+        <div class="col-md-4 mb-4">
+          <div class="card shadow-sm h-100">
+            {% if produit.image %}
+              <img src="{{ produit.image.url }}" class="card-img-top" alt="{{ produit.nom }}" style="height: 220px; object-fit: cover;">
+            {% else %}
+              <img src="{% static 'images/default.jpg' %}" class="card-img-top" alt="Image par défaut" style="height: 220px; object-fit: cover;">
+            {% endif %}
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">{{ produit.nom }}</h5>
+              <p class="card-text text-truncate">{{ produit.description }}</p>
+              <p class="mt-auto"><strong>Prix :</strong> {{ produit.prix }} DH</p>
+              
+              <div class="d-flex gap-2 mt-2">
+                <a href="{% url 'produit_detail' produit.id %}" class="btn btn-primary btn-sm flex-grow-1">Voir Détails</a>
+                
+                <form method="post" action="{% url 'supprimer_favori' produit.id %}" class="d-inline">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-outline-danger btn-sm" title="Supprimer des favoris">
+                    <i class="fa-solid fa-heart-crack"></i>
+                  </button>
+                </form>
+                
+                <button class="btn btn-outline-primary btn-sm ajouter-panier" data-id="{{ produit.id }}" title="Ajouter au panier">
+                  <i class="fa-solid fa-cart-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-info text-center">
+      Vous n’avez aucun produit dans vos favoris pour le moment.
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+

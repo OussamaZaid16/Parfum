@@ -1,0 +1,24 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Modifier Téléphone{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-0 rounded-4 p-4">
+                <h4 class="text-primary mb-4"><i class="bi bi-telephone-fill me-2"></i> Modifier Téléphone</h4>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="telephone" class="form-label">Nouveau numéro</label>
+                        <input type="text" class="form-control" id="telephone" name="telephone" value="{{ utilisateur.telephone }}" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Enregistrer</button>
+                    <a href="{% url 'profil' %}" class="btn btn-outline-secondary w-100 mt-2">Annuler</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
